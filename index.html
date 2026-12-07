@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e83e83" />
+  <meta name="description" content="QIRA'ATI - media latihan keterampilan membaca bahasa Arab." />
+  <title>QIRA'ATI | Latihan Maharah Qira'ah</title>
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Halaman utama"><span class="brand-mark">ق</span><span><b>QIRA'ATI</b><small>Latihan Maharah Qira'ah</small></span></a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <button class="nav-link active" data-view="home">Beranda</button>
+      <button class="nav-link" data-view="library">Daftar Bacaan</button>
+      <button class="nav-link" data-view="history">Riwayat Belajar</button>
+    </nav>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+  </header>
+
+  <main id="app">
+    <section id="homeView" class="view">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">MEDIA LATIHAN BAHASA ARAB</span>
+          <h1>QIRA'ATI<br><em>قِرَاءَتِي</em></h1>
+          <p>Website latihan membaca dan memahami teks bahasa Arab. Pilih tingkat kesulitan, baca teks, lalu kerjakan soal pilihan ganda.</p>
+          <button class="primary-btn" id="startBtn">Mulai Latihan <span>←</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="art-circle"><div class="book">BUKU<br/><span>اقْرَأْ</span></div></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="art-pill">20 TEKS BACAAN</span></div>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">📚</span><strong id="totalTexts">20</strong><span>Teks bacaan</span></article>
+        <article class="stat-card"><span class="stat-icon">✍</span><strong>100+</strong><span>Soal latihan</span></article>
+        <article class="stat-card"><span class="stat-icon">▤</span><strong>3</strong><span>Tingkat kesulitan</span></article>
+      </div>
+      <section class="section-block"><div class="section-heading"><div><span class="eyebrow">PILIH TINGKAT KESULITAN</span><h2>Tingkat Pembelajaran</h2></div><button class="text-btn" data-go="library">Lihat semua bacaan →</button></div><div class="level-grid" id="levelCards"></div></section>
+    </section>
+
+    <section id="libraryView" class="view hidden">
+      <div class="page-heading"><span class="eyebrow">MATERI PEMBELAJARAN</span><h1>Daftar Bacaan</h1><p>Pilih salah satu teks untuk mulai membaca dan mengerjakan latihan.</p></div>
+      <div class="filter-row" id="filters"><button class="filter active" data-level="all">Semua</button><button class="filter" data-level="beginner">Pemula</button><button class="filter" data-level="intermediate">Menengah</button><button class="filter" data-level="advanced">Lanjutan</button></div>
+      <div class="passage-grid" id="passageGrid"></div>
+    </section>
+
+    <section id="readerView" class="view hidden">
+      <button class="back-btn" id="backLibrary">← Kembali ke daftar bacaan</button>
+      <div class="reader-layout">
+        <article class="reading-card">
+          <div class="reading-top"><span class="level-tag" id="readerLevel"></span><span class="reading-number" id="readerNumber"></span></div>
+          <h1 id="readerTitle" dir="rtl"></h1>
+          <div class="reading-controls"><label class="toggle-label"><input type="checkbox" id="harakatToggle" checked /> Tampilkan harakat</label><label class="toggle-label"><input type="checkbox" id="vocabToggle" checked /> Tampilkan kosakata</label></div>
+          <div class="passage-text" id="passageText" dir="rtl"></div>
+          <section class="vocab-box" id="vocabBox"><h3>Kosakata Penting</h3><div id="vocabList" class="vocab-list"></div></section>
+          <button class="primary-btn wide" id="beginQuiz">Mulai Mengerjakan Soal <span>←</span></button>
+        </article>
+        <aside class="reading-aside"><h3>Petunjuk</h3><p>1. Baca teks sampai selesai.<br/>2. Perhatikan informasi penting.<br/>3. Klik tombol untuk mulai mengerjakan soal.</p></aside>
+      </div>
+    </section>
+
+    <section id="quizView" class="view hidden">
+      <button class="back-btn" id="backReader">← Kembali ke bacaan</button>
+      <div class="quiz-wrap"><div class="quiz-header"><div><span class="eyebrow">LATIHAN PEMAHAMAN</span><h1 id="quizTitle" dir="rtl"></h1></div><div class="quiz-progress"><strong id="progressText">1 / 5</strong><div class="progress-track"><span id="progressBar"></span></div></div></div><div id="questions"></div><div class="quiz-actions"><button class="secondary-btn" id="prevQuestion" disabled>Sebelumnya</button><button class="primary-btn" id="nextQuestion">Berikutnya <span>←</span></button><button class="primary-btn hidden" id="submitQuiz">Periksa Jawaban ✓</button></div></div>
+    </section>
+
+    <section id="resultView" class="view hidden">
+      <div class="result-card"><div class="result-badge">✓</div><span class="eyebrow">HASIL LATIHAN</span><h1>Hasil Pengerjaan</h1><div class="score-circle"><strong id="scoreValue">0</strong><span>dari 100</span></div><div class="result-stats"><div><strong id="correctCount">0</strong><span>Jawaban benar</span></div><div><strong id="wrongCount">0</strong><span>Jawaban salah</span></div><div><strong id="percentValue">0%</strong><span>Persentase</span></div></div><p id="resultMessage"></p><div class="review-list" id="reviewList"></div><div class="result-actions"><button class="primary-btn" id="retryBtn">Ulangi Latihan</button><button class="secondary-btn" id="resultLibrary">Pilih Bacaan Lain</button></div></div>
+    </section>
+
+    <section id="historyView" class="view hidden">
+      <div class="page-heading"><span class="eyebrow">CATATAN HASIL</span><h1>Riwayat Belajar</h1><p>Daftar latihan yang sudah kamu selesaikan.</p></div>
+      <div class="history-summary" id="historySummary"></div><div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+  <footer><span>QIRA'ATI | قِرَاءَتِي</span><span>Media latihan Maharah Qira'ah</span></footer>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
